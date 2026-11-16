@@ -3,9 +3,16 @@
 #include<iostream>
 using namespace std;
 
+
+//POUR chaque caratère du message en clair
+//	déterminé le code 0-25 du caractère
+//	ajouter la clé et prendre modulo 26
+//	déterminer le caractère au message chiffré
+//ajouter le caractère nul de fin chaine
+//retourné le message chiffré
+
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
-	// A completer
 
 }
 

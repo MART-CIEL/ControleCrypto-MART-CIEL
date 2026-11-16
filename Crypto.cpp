@@ -24,6 +24,7 @@ int main()
 	// Menu
 	
 		// A completer
-
+	ChiffreCesarC;
+	DechiffreCesarC;
 	return EXIT_SUCCESS;
 }
