@@ -30,7 +30,8 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
-	// A completer
+	// reprend le message  chiffré et applique la clé de déchiffrement donnée, on lui ajoute également 26 pour ne pas avoir de chiffre négatif
+	
 
 }
 
