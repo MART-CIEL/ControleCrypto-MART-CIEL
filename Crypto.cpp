@@ -22,9 +22,32 @@ int main()
 	size_t tailleMessage=0;	// taille d'un message en string
 
 	// Menu
-	
+	cout << "Bonjours et bienvenue, veuillez choisir parmie tout ces programme\n"; int Choix;
+	cout << "ChiffreCesarC = 1\n";
+	cout << "DechiffreCesarC = 2\n";
+	cin >> Choix;
+	if (Choix == 1)
+	{
+		cout << "entrez le message en clair :\n";
+		cin.ignore();
+		cin.getline(mesClairC, sizeof(mesClairC));
+		cout << "entrez la cle :\n";
+		cin >> cle;
+		ChiffreCesarC(mesClairC, mesChifC, cle);
+		cout << "message chiffre : " << mesChifC << endl;
+	}
+	else if (Choix == 2 )
+	{
+		cout << "entrez le message chiffre :\n";
+		cin.ignore();
+		cin.getline(mesChifC, sizeof(mesChifC));
+		cout << "entrez la cle :\n";
+		cin >> cle;
+		DechiffreCesarC(mesChifC, mesClairC, cle);
+		cout << "message dechiffre : " << mesClairC << endl;
+	}
 		// A completer
-	ChiffreCesarC;
-	DechiffreCesarC;
+
 	return EXIT_SUCCESS;
+
 }

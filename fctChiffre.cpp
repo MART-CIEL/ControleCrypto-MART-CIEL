@@ -13,7 +13,19 @@ using namespace std;
 
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
-
+	int i = 0;
+	// TANT QUE l'on a pas atteint la fin de la chaine ou la fin du tableau
+	while (messageClair[i] != 0 && i < MAX - 1)
+	{
+		// SI le caractère est un espace ALORS ne pas le chiffrer
+		if (messageClair[i] != 0x20)
+			// Décaler le code ASCII du code de 'a' puis ajouter la clé de chiffrement puis faire modulo de 26
+			messageChif[i] = (messageClair[i] - 'a' + cle) % 26 + 'a';
+		else
+			messageChif[i] = 0x20;
+		i++;
+	}
+	messageChif[i] = 0; //fin de chaine
 }
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
