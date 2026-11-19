@@ -25,6 +25,7 @@ int main()
 	cout << "Bonjours et bienvenue, veuillez choisir parmie tout ces programme\n"; int Choix;
 	cout << "ChiffreCesarC = 1\n";
 	cout << "DechiffreCesarC = 2\n";
+	cout << "ForceBruteC = 3\n";
 	cin >> Choix;
 	if (Choix == 1)
 	{
@@ -45,6 +46,14 @@ int main()
 		cin >> cle;
 		DechiffreCesarC(mesChifC, mesClairC, cle);
 		cout << "message dechiffre : " << mesClairC << endl;
+	}
+
+	else if (Choix == 3)
+	{
+		cout << "entrez le message chiffre :\n";
+		cin.ignore();
+		cin.getline(mesChifC, sizeof(mesChifC));
+		ForceBruteC(mesChifC);
 	}
 		// A completer
 

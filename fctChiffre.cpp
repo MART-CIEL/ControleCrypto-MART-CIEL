@@ -34,10 +34,13 @@ void DechiffreCesarC(const char* const messageChif, char* const messageClair, co
 	ChiffreCesarC(messageChif, messageClair, 26 - cle); 
 
 }
-
+//Déclarer un tableau messageClair de taille MAX
+//Pour chaque clé dans la liste des clés posées
+//Faire l’opération souhaitée sur messageClair
+//Fin
 void ForceBruteC(const char* const message)
 {
-	// A completer
+
 
 }
 
