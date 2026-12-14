@@ -117,3 +117,27 @@ string DechiffreCesarS(string messageChif, int cle)
     return messageClair;
 }
 
+// ForceBruteS : attaque par force brute sur le chiffre de Cesar
+// Entree : message (message chiffre)
+//
+// POUR cle de 1 a 25
+//     messageClair <- DechiffreCesarS(message, cle)     (equivalent a chiffrer avec 26 - cle)
+//     Afficher cle et messageClair
+// FIN POUR
+// L'utilisateur lit les 25 propositions et repere celle qui a du sens.
+void ForceBruteS(const string message)
+{
+}
+
+// ForceBruteC : attaque par force brute (version tableau de char)
+// Entree : message (message chiffre)
+//
+// POUR cle de 1 a 25
+//     afficher cle et le message dechiffre avec cette cle
+// FIN POUR
+// (meme algorithme que ForceBruteS : on convertit le message en string)
+void ForceBruteC(const char* const message)
+{
+    // a implementer
+}
+
