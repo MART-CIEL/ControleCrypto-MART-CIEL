@@ -24,3 +24,7 @@
 
 Test complementaire avec espaces : cle 3, "bonjour tout le monde" -> "erqmrxu wrxw oh prqgh" (espaces conserves).
 
+**Conclusion du test (6.3)** : le programme chiffre "ciel" en "yeah" et dechiffre "Yeah" en "ciel" avec la cle 22.
+Les resultats obtenus sont conformes aux resultats attendus (calcul a la main du 6.2) ; les espaces sont
+conserves et le resultat est toujours en minuscules. Le test est conforme.
+
