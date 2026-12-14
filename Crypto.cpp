@@ -23,18 +23,18 @@ static void TestCesarC()
     cin >> cle;
     cout << "1 = Chiffrer, 2 = Dechiffrer : ";
     cin >> choix;
-
+    cin.ignore();   // supprime le retour chariot reste dans le tampon apres cin
     if (choix == 1)
     {
         cout << "Message en clair : ";
-        cin >> mesClairC;
+        cin.getline(mesClairC, sizeof(mesClairC));
         ChiffreCesarC(mesClairC, mesChifC, cle);
         cout << "Message chiffre : " << mesChifC << endl;
     }
     else
     {
         cout << "Message chiffre : ";
-        cin >> mesChifC;
+        cin.getline(mesChifC, sizeof(mesChifC));
         DechiffreCesarC(mesChifC, mesClairC, cle);
         cout << "Message en clair : " << mesClairC << endl;
     }

@@ -12,6 +12,20 @@
 using namespace std;
 #include "fctChiffre.h"
 
+// DecalerLettre : decale une lettre de "decalage" rangs dans l'alphabet (modulo 26).
+// Les caracteres qui ne sont pas des lettres (espace...) sont renvoyes inchanges.
+// Le resultat est toujours en minuscule (le sujet impose des messages en minuscules).
+static char DecalerLettre(char lettre, int decalage)
+{
+    if (lettre >= 'A' && lettre <= 'Z') lettre = (char)(lettre + ('a' - 'A'));   // majuscule -> minuscule
+    if (lettre < 'a' || lettre > 'z') return lettre;  // espace ou autre : non code
+    char base = 'a';
+
+    int rang = lettre - base;                         // rang 0 a 25 (code ASCII - code de 'a')
+    rang = ((rang + decalage) % 26 + 26) % 26;        // modulo 26, jamais negatif
+    return (char)(base + rang);
+}
+
 // ChiffreCesarC : chiffre un message avec le chiffre de Cesar (chaines de char)
 // Entrees : messageClair (message en clair), cle (decalage de 1 a 25)
 // Sortie  : messageChif (message chiffre)
@@ -30,7 +44,13 @@ using namespace std;
 // messageChif[i] <- '\0'
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
-    messageChif[0] = '\0';
+    int i = 0;
+    while (messageClair[i] != '\0')
+    {
+        messageChif[i] = DecalerLettre(messageClair[i], cle % 26);
+        i++;
+    }
+    messageChif[i] = '\0';
 }
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
