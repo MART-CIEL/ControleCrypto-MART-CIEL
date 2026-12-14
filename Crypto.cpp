@@ -1,62 +1,59 @@
-/// @file Crypto.cpp 
-/// @brief STS CIEL Branly Module Cyber sur la cryptographie
-/// @details Pour GitHub Classroom
-/// @author SD
-/// @version 0.2 - Visual Studio 2022
-/// @date 30/10/2026
-
+﻿/**
+ * @file    Crypto.cpp
+ * @brief   Programme principal du TP cryptologie : menu et scenarios de test
+ * @author  MARTINEZ Tristan
+ * @date    14/12/2026
+ */
 #include <iostream>
+#include <string>
+#include <cstring>
+#include <random>
+#include <iomanip>
+using namespace std;
 #include "fctChiffre.h"
 
-using namespace std;
+// Scenario : chiffrer / dechiffrer avec le code Cesar (tableaux de char)
+static void TestCesarC()
+{
+    char mesClairC[MAX];     // message en clair (chaine de char)
+    char mesChifC[MAX];      // message chiffre (chaine de char)
+    int cle, choix;
+
+    cout << "Cle de codage (entre 1 et 25) : ";
+    cin >> cle;
+    cout << "1 = Chiffrer, 2 = Dechiffrer : ";
+    cin >> choix;
+
+    if (choix == 1)
+    {
+        cout << "Message en clair : ";
+        cin >> mesClairC;
+        ChiffreCesarC(mesClairC, mesChifC, cle);
+        cout << "Message chiffre : " << mesChifC << endl;
+    }
+    else
+    {
+        cout << "Message chiffre : ";
+        cin >> mesChifC;
+        DechiffreCesarC(mesChifC, mesClairC, cle);
+        cout << "Message en clair : " << mesClairC << endl;
+    }
+}
 
 int main()
 {
-	std::locale::global(std::locale("fr-FR"));		// pour les accents
-	// Déclarion des variables
-	char choix = '1';
-	char masqueC[MAX];		// masque utilisé (chaine de char)
-	char mesClairC[MAX];	// message (chaine de char) 
-	char mesChifC[MAX];		// message chiffré (chaine de char)
-	int cle=0;				// Clé
-	size_t tailleMessage=0;	// taille d'un message en string
-
-	// Menu
-	cout << "Bonjours et bienvenue, veuillez choisir parmie tout ces programme\n"; int Choix;
-	cout << "ChiffreCesarC = 1\n";
-	cout << "DechiffreCesarC = 2\n";
-	cout << "ForceBruteC = 3\n";
-	cin >> Choix;
-	if (Choix == 1)
-	{
-		cout << "entrez le message en clair :\n";
-		cin.ignore();
-		cin.getline(mesClairC, sizeof(mesClairC));
-		cout << "entrez la cle :\n";
-		cin >> cle;
-		ChiffreCesarC(mesClairC, mesChifC, cle);
-		cout << "message chiffre : " << mesChifC << endl;
-	}
-	else if (Choix == 2 )
-	{
-		cout << "entrez le message chiffre :\n";
-		cin.ignore();
-		cin.getline(mesChifC, sizeof(mesChifC));
-		cout << "entrez la cle :\n";
-		cin >> cle;
-		DechiffreCesarC(mesChifC, mesClairC, cle);
-		cout << "message dechiffre : " << mesClairC << endl;
-	}
-
-	else if (Choix == 3)
-	{
-		cout << "entrez le message chiffre :\n";
-		cin.ignore();
-		cin.getline(mesChifC, sizeof(mesChifC));
-		ForceBruteC(mesChifC);
-	}
-		// A completer
-
-	return EXIT_SUCCESS;
-
+    int choix;
+    do
+    {
+        cout << endl << "===== TP Cryptologie =====" << endl;
+        cout << "1 - Cesar (tableaux de char)" << endl;
+        cout << "0 - Quitter" << endl << "Choix : ";
+        cin >> choix;
+        cin.ignore();
+        switch (choix)
+        {
+        case 1: TestCesarC(); break;
+        }
+    } while (choix != 0 && cin);
+    return 0;
 }
