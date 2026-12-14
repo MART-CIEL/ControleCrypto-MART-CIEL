@@ -93,6 +93,16 @@ static void AfficherOctets(const char tab[], int taille)
     cout << dec << setfill(' ');
 }
 
+// GenererMasque : remplit le masque avec "taille" octets aleatoires
+static void GenererMasque(char masqueC[], int taille)
+{
+    random_device graine;
+    mt19937 generateur(graine());
+    uniform_int_distribution<int> octet(1, 255);
+    for (int i = 0; i < taille; i++) masqueC[i] = (char)octet(generateur);
+    masqueC[taille] = 0;
+}
+
 // Scenario : masque jetable (message en ASCII, masque et message chiffre en hexa)
 static void TestMasqueJetable()
 {
@@ -109,15 +119,28 @@ static void TestMasqueJetable()
         cout << "Message en clair : ";
         cin.getline(mesClairC, sizeof(mesClairC) / 2);
         int tailleMessage = (int)strlen(mesClairC);
-        unsigned int valOctet;
-        cout << "Entrez le masque en hexa soit " << tailleMessage << " nombres separes par un espace : ";
-        for (int numLet = 0; numLet < tailleMessage; numLet++)
+        char aleatoire;
+        cout << "Generer le masque aleatoirement (o/n) ? ";
+        cin >> aleatoire;
+        if (aleatoire == 'o')
         {
-            cin >> hex >> valOctet;              // la saisie est comprise comme de l'hexadecimal
-            masqueC[numLet] = (char)valOctet;    // affecte au bon octet du masque
+            GenererMasque(masqueC, tailleMessage);
+            cout << "Masque genere (a conserver) : ";
+            AfficherOctets(masqueC, tailleMessage);
+            cout << endl;
         }
-        masqueC[tailleMessage] = 0;
-        cin >> dec;
+        else
+        {
+            unsigned int valOctet;
+            cout << "Entrez le masque en hexa soit " << tailleMessage << " nombres separes par un espace : ";
+            for (int numLet = 0; numLet < tailleMessage; numLet++)
+            {
+                cin >> hex >> valOctet;              // la saisie est comprise comme de l'hexadecimal
+                masqueC[numLet] = (char)valOctet;    // affecte au bon octet du masque
+            }
+            masqueC[tailleMessage] = 0;
+            cin >> dec;
+        }
         MasqueJetable(mesClairC, masqueC, mesChifC);
         cout << "Message chiffre en hexa : ";
         AfficherOctets(mesChifC, tailleMessage);
