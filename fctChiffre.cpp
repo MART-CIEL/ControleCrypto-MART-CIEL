@@ -151,6 +151,36 @@ void ForceBruteS(const string message)
 // FIN POUR
 void AnalyseFreqS(const string messageChif)
 {
+    int occurrences[26] = { 0 };
+    int total = 0;
+
+    for (size_t i = 0; i < messageChif.length(); i++)
+    {
+        char c = messageChif[i];
+        if (c >= 'A' && c <= 'Z') c = (char)(c + ('a' - 'A'));   // passage en minuscule
+        if (c >= 'a' && c <= 'z')
+        {
+            occurrences[c - 'a']++;
+            total++;
+        }
+    }
+    if (total == 0)
+    {
+        cout << "Aucune lettre a analyser." << endl;
+        return;
+    }
+
+    int rangMax = 0;
+    cout << "Lettre | Frequence (%) | Cle si cette lettre code un 'e'" << endl;
+    for (int rang = 0; rang < 26; rang++)
+    {
+        double frequence = 100.0 * occurrences[rang] / total;
+        int cle = (rang - ('e' - 'a') + 26) % 26;
+        cout << "   " << (char)('a' + rang) << "   |    "
+             << fixed << setprecision(2) << setw(6) << frequence
+             << "     | " << cle << endl;
+        if (occurrences[rang] > occurrences[rangMax]) rangMax = rang;
+    }
 }
 
 // ForceBruteC : attaque par force brute (version tableau de char)
@@ -171,6 +201,6 @@ void ForceBruteC(const char* const message)
 // (meme algorithme que AnalyseFreqS : on convertit le message en string)
 void AnalyseFreqC(const char* const messageChif)
 {
-    // a implementer
+    AnalyseFreqS(string(messageChif));
 }
 

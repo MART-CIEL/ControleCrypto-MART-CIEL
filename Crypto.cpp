@@ -74,6 +74,15 @@ static void TestForceBrute()
     ForceBruteS(mesChifS);
 }
 
+// Scenario : analyse frequentielle
+static void TestAnalyseFreq()
+{
+    string mesChifS;
+    cout << "Message chiffre (texte francais assez long) : ";
+    getline(cin, mesChifS);
+    AnalyseFreqS(mesChifS);
+}
+
 int main()
 {
     int choix;
@@ -83,6 +92,7 @@ int main()
         cout << "1 - Cesar (tableaux de char)" << endl;
         cout << "2 - Cesar (string)" << endl;
         cout << "3 - Cryptanalyse : force brute" << endl;
+        cout << "4 - Cryptanalyse : analyse frequentielle" << endl;
         cout << "0 - Quitter" << endl << "Choix : ";
         cin >> choix;
         cin.ignore();
@@ -91,6 +101,7 @@ int main()
         case 1: TestCesarC(); break;
         case 2: TestCesarS(); break;
         case 3: TestForceBrute(); break;
+        case 4: TestAnalyseFreq(); break;
         }
     } while (choix != 0 && cin);
     return 0;
