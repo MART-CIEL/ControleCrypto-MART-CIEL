@@ -129,6 +129,26 @@ void ForceBruteS(const string message)
 {
 }
 
+// AnalyseFreqS : analyse frequentielle d'un message chiffre par Cesar (texte en francais)
+// Entree : messageChif (message chiffre)
+//
+// Declarer occurrences[26] <- 0 et total <- 0
+// POUR chaque caractere c du message
+//     SI c est une lettre ALORS
+//         occurrences[rang de c] <- occurrences[rang de c] + 1
+//         total <- total + 1
+//     FIN SI
+// FIN POUR
+// POUR chaque lettre de l'alphabet (rang de 0 a 25)
+//     frequence <- 100 * occurrences[rang] / total
+//     En francais la lettre la plus frequente est 'e' : si cette lettre codait 'e'
+//     alors cle <- (rang - rang de 'e' + 26) modulo 26
+//     Afficher lettre, frequence et cle
+// FIN POUR
+void AnalyseFreqS(const string messageChif)
+{
+}
+
 // ForceBruteC : attaque par force brute (version tableau de char)
 // Entree : message (message chiffre)
 //
@@ -137,6 +157,15 @@ void ForceBruteS(const string message)
 // FIN POUR
 // (meme algorithme que ForceBruteS : on convertit le message en string)
 void ForceBruteC(const char* const message)
+{
+    // a implementer
+}
+
+// AnalyseFreqC : analyse frequentielle (version tableau de char)
+// Entree : messageChif (message chiffre)
+//
+// (meme algorithme que AnalyseFreqS : on convertit le message en string)
+void AnalyseFreqC(const char* const messageChif)
 {
     // a implementer
 }
