@@ -127,6 +127,10 @@ string DechiffreCesarS(string messageChif, int cle)
 // L'utilisateur lit les 25 propositions et repere celle qui a du sens.
 void ForceBruteS(const string message)
 {
+    for (int cle = 1; cle <= 25; cle++)
+    {
+        cout << "cle " << setw(2) << cle << " : " << DechiffreCesarS(message, cle) << endl;
+    }
 }
 
 // AnalyseFreqS : analyse frequentielle d'un message chiffre par Cesar (texte en francais)
@@ -158,7 +162,7 @@ void AnalyseFreqS(const string messageChif)
 // (meme algorithme que ForceBruteS : on convertit le message en string)
 void ForceBruteC(const char* const message)
 {
-    // a implementer
+    ForceBruteS(string(message));
 }
 
 // AnalyseFreqC : analyse frequentielle (version tableau de char)

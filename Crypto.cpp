@@ -65,6 +65,15 @@ static void TestCesarS()
     }
 }
 
+// Scenario : attaque par force brute
+static void TestForceBrute()
+{
+    string mesChifS;
+    cout << "Message chiffre : ";
+    getline(cin, mesChifS);
+    ForceBruteS(mesChifS);
+}
+
 int main()
 {
     int choix;
@@ -73,6 +82,7 @@ int main()
         cout << endl << "===== TP Cryptologie =====" << endl;
         cout << "1 - Cesar (tableaux de char)" << endl;
         cout << "2 - Cesar (string)" << endl;
+        cout << "3 - Cryptanalyse : force brute" << endl;
         cout << "0 - Quitter" << endl << "Choix : ";
         cin >> choix;
         cin.ignore();
@@ -80,6 +90,7 @@ int main()
         {
         case 1: TestCesarC(); break;
         case 2: TestCesarS(); break;
+        case 3: TestForceBrute(); break;
         }
     } while (choix != 0 && cin);
     return 0;
