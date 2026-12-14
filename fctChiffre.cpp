@@ -71,6 +71,13 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 // messageClair[i] <- '\0'
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
-    messageClair[0] = '\0';
+    int i = 0;
+    while (messageChif[i] != '\0')
+    {
+        // soustraire la cle = ajouter (26 - cle), puis modulo 26 dans DecalerLettre
+        messageClair[i] = DecalerLettre(messageChif[i], 26 - (cle % 26));
+        i++;
+    }
+    messageClair[i] = '\0';
 }
 
