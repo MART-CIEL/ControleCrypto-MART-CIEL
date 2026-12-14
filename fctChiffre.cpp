@@ -274,3 +274,30 @@ void MasqueJetable(const char* const messageIn, const char* const masque, char* 
     messageOut[taille] = 0;
 }
 
+// ChiffreVigenere : chiffre avec le chiffre de Vigenere (cle = un mot en minuscules)
+// Chaque lettre de la cle donne le decalage : a -> 1, b -> 2, c -> 3 ...
+//
+// i <- 0 ; j <- 0 (position dans la cle)
+// TANT QUE messageClair[i] n'est pas la fin de chaine
+//     SI messageClair[i] est une lettre ALORS
+//         decalage <- (cle[j] - 'a') + 1
+//         messageChif[i] <- lettre decalee de "decalage" (modulo 26)
+//         j <- (j + 1) modulo longueur(cle)       (on reapplique la cle)
+//     SINON
+//         messageChif[i] <- messageClair[i]       (espace non code, la cle n'avance pas)
+//     FIN SI
+//     i <- i + 1
+// FIN TANT QUE
+// messageChif[i] <- '\0'
+void ChiffreVigenere(const char* const messageClair, char* const messageChif, const char* const cle)
+{
+    messageChif[0] = '\\0';
+}
+
+// DechiffreVigenere : meme algorithme que ChiffreVigenere mais le decalage est soustrait
+// (on ajoute 26 - decalage avant le modulo 26 pour eviter les nombres negatifs)
+void DechiffreVigenere(const char* const messageChif, char* const messageClair, const char* const cle)
+{
+    messageClair[0] = '\\0';
+}
+

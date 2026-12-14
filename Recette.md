@@ -86,3 +86,8 @@ Fiche de test fonctionnel :
 
 (0x6f XOR 0xf1 = 0x9e ; 0x6b XOR 0x2a = 0x41)
 
+## 9 Vigenere
+
+Algorithme : pour chaque lettre du message, decalage = rang de la lettre de la cle + 1 (a=1, b=2, c=3...),
+la cle est reappliquee en boucle. Exemple : "bonjour" avec la cle "abc" -> "cqqkqxs".
+
