@@ -190,6 +190,17 @@ static void TestVigenere()
     }
 }
 
+// Scenario : retrouver un mot de passe CISCO type 7
+static void TestCode7()
+{
+    char mdpChifH[MAX];      // mot de passe chiffre saisi (caracteres hexa)
+    char mdpClair[MAX];      // mot de passe en clair
+
+    cout << "Mot de passe chiffre (type 7) : ";
+    cin.getline(mdpChifH, sizeof(mdpChifH));
+    DechiffreCode7(mdpChifH, mdpClair);
+    cout << "Mot de passe en clair : " << mdpClair << endl;
+}
 int main()
 {
     int choix;
@@ -202,6 +213,7 @@ int main()
         cout << "4 - Cryptanalyse : analyse frequentielle" << endl;
         cout << "5 - Masque jetable (Vernam)" << endl;
         cout << "6 - Vigenere" << endl;
+        cout << "7 - Mot de passe CISCO type 7" << endl;
         cout << "0 - Quitter" << endl << "Choix : ";
         cin >> choix;
         cin.ignore();
@@ -213,6 +225,7 @@ int main()
         case 4: TestAnalyseFreq(); break;
         case 5: TestMasqueJetable(); break;
         case 6: TestVigenere(); break;
+        case 7: TestCode7(); break;
         }
     } while (choix != 0 && cin);
     return 0;

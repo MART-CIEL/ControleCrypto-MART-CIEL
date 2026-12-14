@@ -335,3 +335,49 @@ void DechiffreVigenere(const char* const messageChif, char* const messageClair, 
     messageClair[i] = '\0';
 }
 
+// DechiffreCode7 : retrouve le mot de passe en clair a partir d'un mot de passe CISCO type 7
+//
+// Declaration et initialisation de la table du masque type 7
+// Declaration des tableaux : mot de passe en caractere hexa, en octet, en clair
+// Saisie du mot de passe chiffre (faite dans Crypto.cpp : il arrive en parametre)
+// Extraction de la longueur du mot de passe
+// Extraction de la graine (seed)
+// Affichage du seed
+// Conversion du mot de passe saisie (chaine de caractere) en une suite d'octet correspondant
+// Reaffichage du mot de passe chiffre a partir du tableau d'octet
+// POUR TOUS les elements du tableau d'octets sauf le premier
+//     realiser un XOR entre les octets de ce tableau et la table de code avec le
+//     decalage egale au seed
+// Affichage du tableau resultat = mot de passe en clair
+void DechiffreCode7(const char* const mdpChifH, char* const mdpClair)
+{
+    // Table du masque type 7 (26 octets)
+    char tabcCode7[] = { 0x64, 0x73, 0x66, 0x64, 0x3b, 0x6b, 0x66, 0x6f, 0x41, 0x2c,
+                         0x2e, 0x69, 0x79, 0x65, 0x77, 0x72, 0x6b, 0x6c, 0x64, 0x4a,
+                         0x4b, 0x44, 0x48, 0x53, 0x55, 0x42 };
+    char mdpOctets[MAX];     // mot de passe chiffre en octets
+
+    mdpClair[0] = '\0';
+    int longueur = (int)strlen(mdpChifH);
+    if (longueur < 4 || longueur % 2 != 0 || longueur > 2 * 26 + 2)
+    {
+        cout << "Mot de passe type 7 invalide (2 chiffres de seed + 2 caracteres hexa par lettre)." << endl;
+        return;
+    }
+
+    // le seed est ecrit en decimal dans les deux premiers caracteres
+    int seed = (mdpChifH[0] - '0') * 10 + (mdpChifH[1] - '0');
+    cout << "Seed : " << seed << endl;
+
+    ConvertirHexChar(mdpChifH, mdpOctets);
+    int nbOctets = longueur / 2;
+    cout << "Mot de passe chiffre en octets : ";
+    AfficherOctets(mdpOctets, nbOctets);
+    cout << endl;
+
+    for (int i = 1; i < nbOctets; i++)
+    {
+        mdpClair[i - 1] = mdpOctets[i] ^ tabcCode7[(seed + i - 1) % 26];
+    }
+    mdpClair[nbOctets - 1] = '\0';
+}

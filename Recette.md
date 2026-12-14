@@ -91,3 +91,25 @@ Fiche de test fonctionnel :
 Algorithme : pour chaque lettre du message, decalage = rang de la lettre de la cle + 1 (a=1, b=2, c=3...),
 la cle est reappliquee en boucle. Exemple : "bonjour" avec la cle "abc" -> "cqqkqxs".
 
+## 10 CISCO type 7
+
+Releve sur le routeur Packet Tracer (mot de passe "ciel") :
+
+- avant `service password-encryption` : `enable password ciel`
+- apres : `enable password 7 0822454B05`
+
+| Action | Parametres d'entree | Resultat attendu | Resultat obtenu | C/NC |
+|--------|---------------------|------------------|-----------------|------|
+| Entrer le mdp hache | 0822454B05 | ciel | seed 8, octets 08 22 45 4b 05, clair "ciel" | C |
+
+Verification a la main (seed = 8) : 0x22 XOR 0x41 = 0x63 'c' ; 0x45 XOR 0x2c = 0x69 'i' ;
+0x4b XOR 0x2e = 0x65 'e' ; 0x05 XOR 0x69 = 0x6c 'l'.
+
+## 14 Notes personnelles
+
+- Cryptologie = cryptographie (chiffrer) + cryptanalyse (casser) ; principe de Kerckhoffs : la securite repose sur la cle, pas sur le secret de l'algorithme.
+- Cesar et Vigenere sont des substitutions : modulo 26, cassables par force brute ou analyse frequentielle.
+- Le masque jetable (XOR) est incassable si la cle est aleatoire, aussi longue que le message et utilisee une seule fois.
+- Le type 7 de CISCO n'est pas un hash : c'est un XOR avec une table connue, donc reversible.
+- C++ : tableaux de char, string, getline + cin.ignore(), operateurs % et ^, fonctions, entree/sortie en hexadecimal.
+- Git : un commit par etape, push pour declencher le workflow de tests.
