@@ -46,3 +46,43 @@ Analyse frequentielle
 L'analyse frequentielle retrouve la cle sur un texte long ; elle est peu fiable sur un message court
 (trop peu de lettres pour que "e" domine).
 
+## 8 Masque jetable
+
+XOR = addition sans retenue en base 2 :
+
+    Message en clair : 0110 0111
+    Cle (masque)     : 1010 1100
+    Message chiffre  : 1100 1011
+
+| a | b | a XOR b |
+|---|---|---------|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+Algorithme de chiffrage : pour chaque octet i, chiffre[i] = clair[i] XOR masque[i].
+
+Le dechiffrage est la meme operation (A XOR B XOR B = A) :
+
+| Message clair | Masque | Message chiffre | Masque | Message clair ? |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 1 |
+
+Boucle de saisie du masque (cf. Crypto.cpp) :
+
+    cin >> hex >> valOctet;
+    masqueC[numLet] = (char)valOctet;
+
+Fiche de test fonctionnel :
+
+| Action | Parametres d'entree | Resultat attendu | Resultat obtenu | C/NC |
+|--------|---------------------|------------------|-----------------|------|
+| L'utilisateur entre un message en clair et un masque | ok ; f1 2a | 9e 41 | 9e 41 | C |
+| L'utilisateur entre le message chiffre et le masque precedent | 9e 41 ; f1 2a | ok | ok | C |
+
+(0x6f XOR 0xf1 = 0x9e ; 0x6b XOR 0x2a = 0x41)
+

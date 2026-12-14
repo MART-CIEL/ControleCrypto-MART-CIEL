@@ -212,3 +212,65 @@ void AnalyseFreqC(const char* const messageChif)
     AnalyseFreqS(string(messageChif));
 }
 
+// AfficherTabCharEnHexa : affiche en hexadecimal chaque octet d'une chaine (jusqu'au '\0'),
+// toujours sur 2 chiffres, avec un espace entre les octets
+void AfficherTabCharEnHexa(const char* const tabChar)
+{
+    for (int i = 0; tabChar[i] != '\0'; i++)
+    {
+        cout << hex << setw(2) << setfill('0') << (int)(unsigned char)tabChar[i] << " ";
+    }
+    cout << dec << setfill(' ');
+}
+
+// AfficherOctets : comme AfficherTabCharEnHexa mais avec la taille explicite
+// (utile quand un octet vaut 0, ce qui arrive avec un XOR)
+static void AfficherOctets(const char tab[], int taille)
+{
+    for (int i = 0; i < taille; i++)
+    {
+        cout << hex << setw(2) << setfill('0') << (int)(unsigned char)tab[i] << " ";
+    }
+    cout << dec << setfill(' ');
+}
+
+// HexVersValeur : valeur (0 a 15) d'un caractere hexadecimal '0'-'9', 'a'-'f', 'A'-'F'
+static unsigned char HexVersValeur(char c)
+{
+    if (c >= '0' && c <= '9') return (unsigned char)(c - '0');
+    if (c >= 'a' && c <= 'f') return (unsigned char)(c - 'a' + 10);
+    if (c >= 'A' && c <= 'F') return (unsigned char)(c - 'A' + 10);
+    return 0;
+}
+
+// ConvertirHexChar : convertit une chaine de chiffres hexa en octets (2 caracteres -> 1 octet)
+// exemple : "0fa532" -> [0x0f, 0xa5, 0x32]. Le tableau de sortie a la moitie de la taille.
+void ConvertirHexChar(const char* const tabH, char* const tabO)
+{
+    int nbOctets = (int)strlen(tabH) / 2;
+    for (int i = 0; i < nbOctets; i++)
+    {
+        tabO[i] = (char)(HexVersValeur(tabH[2 * i]) * 16 + HexVersValeur(tabH[2 * i + 1]));
+    }
+}
+
+// MasqueJetable : chiffre (ou dechiffre, c'est la meme operation) avec le masque jetable
+// Entrees : messageIn (message), masque (cle au moins aussi longue que le message)
+// Sortie  : messageOut (resultat)
+//
+// taille <- longueur de messageIn (limitee a la longueur du masque)
+// POUR i de 0 a taille - 1
+//     messageOut[i] <- messageIn[i] XOR masque[i]
+// FIN POUR
+// messageOut[taille] <- 0
+void MasqueJetable(const char* const messageIn, const char* const masque, char* const messageOut)
+{
+    int taille = (int)strlen(messageIn);
+    if ((int)strlen(masque) < taille) taille = (int)strlen(masque);
+    for (int i = 0; i < taille; i++)
+    {
+        messageOut[i] = messageIn[i] ^ masque[i];
+    }
+    messageOut[taille] = 0;
+}
+

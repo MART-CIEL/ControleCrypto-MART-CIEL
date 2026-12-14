@@ -83,6 +83,65 @@ static void TestAnalyseFreq()
     AnalyseFreqS(mesChifS);
 }
 
+// AfficherOctets : affiche en hexa "taille" octets d'un tableau (2 chiffres, un espace entre octets)
+static void AfficherOctets(const char tab[], int taille)
+{
+    for (int i = 0; i < taille; i++)
+    {
+        cout << hex << setw(2) << setfill('0') << (int)(unsigned char)tab[i] << " ";
+    }
+    cout << dec << setfill(' ');
+}
+
+// Scenario : masque jetable (message en ASCII, masque et message chiffre en hexa)
+static void TestMasqueJetable()
+{
+    char mesClairC[MAX];     // message en clair
+    char mesChifC[MAX];      // message chiffre
+    char masqueC[MAX];       // masque jetable
+    int choix;
+
+    cout << "1 = Chiffrer, 2 = Dechiffrer : ";
+    cin >> choix;
+    cin.ignore();
+    if (choix == 1)
+    {
+        cout << "Message en clair : ";
+        cin.getline(mesClairC, sizeof(mesClairC) / 2);
+        int tailleMessage = (int)strlen(mesClairC);
+        unsigned int valOctet;
+        cout << "Entrez le masque en hexa soit " << tailleMessage << " nombres separes par un espace : ";
+        for (int numLet = 0; numLet < tailleMessage; numLet++)
+        {
+            cin >> hex >> valOctet;              // la saisie est comprise comme de l'hexadecimal
+            masqueC[numLet] = (char)valOctet;    // affecte au bon octet du masque
+        }
+        masqueC[tailleMessage] = 0;
+        cin >> dec;
+        MasqueJetable(mesClairC, masqueC, mesChifC);
+        cout << "Message chiffre en hexa : ";
+        AfficherOctets(mesChifC, tailleMessage);
+        cout << endl;
+    }
+    else
+    {
+        int taille;
+        unsigned int valOctet;
+        cout << "Nombre d'octets du message chiffre : ";
+        cin >> taille;
+        if (taille < 1 || taille >= MAX) { cout << "Taille invalide." << endl; return; }
+        cout << "Message chiffre en hexa (" << taille << " nombres separes par un espace) : ";
+        for (int i = 0; i < taille; i++) { cin >> hex >> valOctet; mesChifC[i] = (char)valOctet; }
+        cout << "Masque en hexa (" << taille << " nombres separes par un espace) : ";
+        for (int i = 0; i < taille; i++) { cin >> hex >> valOctet; masqueC[i] = (char)valOctet; }
+        cin >> dec;
+        mesChifC[taille] = 0;
+        masqueC[taille] = 0;
+        MasqueJetable(mesChifC, masqueC, mesClairC);
+        cout << "Message en clair : " << mesClairC << endl;
+    }
+}
+
 int main()
 {
     int choix;
@@ -93,6 +152,7 @@ int main()
         cout << "2 - Cesar (string)" << endl;
         cout << "3 - Cryptanalyse : force brute" << endl;
         cout << "4 - Cryptanalyse : analyse frequentielle" << endl;
+        cout << "5 - Masque jetable (Vernam)" << endl;
         cout << "0 - Quitter" << endl << "Choix : ";
         cin >> choix;
         cin.ignore();
@@ -102,6 +162,7 @@ int main()
         case 2: TestCesarS(); break;
         case 3: TestForceBrute(); break;
         case 4: TestAnalyseFreq(); break;
+        case 5: TestMasqueJetable(); break;
         }
     } while (choix != 0 && cin);
     return 0;
