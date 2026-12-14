@@ -149,6 +149,9 @@ void ForceBruteS(const string message)
 //     alors cle <- (rang - rang de 'e' + 26) modulo 26
 //     Afficher lettre, frequence et cle
 // FIN POUR
+// SUPPLEMENT : lettre la plus frequente du message
+//     cleProbable <- (rang de la lettre la plus frequente - rang de 'e' + 26) modulo 26
+//     Afficher la cle probable et DechiffreCesarS(messageChif, cleProbable)
 void AnalyseFreqS(const string messageChif)
 {
     int occurrences[26] = { 0 };
@@ -181,6 +184,11 @@ void AnalyseFreqS(const string messageChif)
              << "     | " << cle << endl;
         if (occurrences[rang] > occurrences[rangMax]) rangMax = rang;
     }
+
+    int cleProbable = (rangMax - ('e' - 'a') + 26) % 26;
+    cout << endl << "Lettre la plus frequente : " << (char)('a' + rangMax) << endl;
+    cout << "Cle probable : " << cleProbable << endl;
+    cout << "Message en clair probable : " << DechiffreCesarS(messageChif, cleProbable) << endl;
 }
 
 // ForceBruteC : attaque par force brute (version tableau de char)
