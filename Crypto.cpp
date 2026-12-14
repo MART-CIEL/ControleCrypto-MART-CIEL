@@ -165,6 +165,31 @@ static void TestMasqueJetable()
     }
 }
 
+// Scenario : chiffre de Vigenere
+static void TestVigenere()
+{
+    char message[MAX], resultat[MAX], cle[MAX];
+    int choix;
+
+    cout << "1 = Chiffrer, 2 = Dechiffrer : ";
+    cin >> choix;
+    cin.ignore();
+    cout << "Cle (mot en minuscules) : ";
+    cin.getline(cle, sizeof(cle));
+    cout << "Message : ";
+    cin.getline(message, sizeof(message));
+    if (choix == 1)
+    {
+        ChiffreVigenere(message, resultat, cle);
+        cout << "Message chiffre : " << resultat << endl;
+    }
+    else
+    {
+        DechiffreVigenere(message, resultat, cle);
+        cout << "Message en clair : " << resultat << endl;
+    }
+}
+
 int main()
 {
     int choix;
@@ -176,6 +201,7 @@ int main()
         cout << "3 - Cryptanalyse : force brute" << endl;
         cout << "4 - Cryptanalyse : analyse frequentielle" << endl;
         cout << "5 - Masque jetable (Vernam)" << endl;
+        cout << "6 - Vigenere" << endl;
         cout << "0 - Quitter" << endl << "Choix : ";
         cin >> choix;
         cin.ignore();
@@ -186,6 +212,7 @@ int main()
         case 3: TestForceBrute(); break;
         case 4: TestAnalyseFreq(); break;
         case 5: TestMasqueJetable(); break;
+        case 6: TestVigenere(); break;
         }
     } while (choix != 0 && cin);
     return 0;

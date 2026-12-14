@@ -291,13 +291,47 @@ void MasqueJetable(const char* const messageIn, const char* const masque, char* 
 // messageChif[i] <- '\0'
 void ChiffreVigenere(const char* const messageClair, char* const messageChif, const char* const cle)
 {
-    messageChif[0] = '\\0';
+    int tailleCle = (int)strlen(cle);
+    int i = 0, j = 0;
+    while (messageClair[i] != '\0')
+    {
+        char c = messageClair[i];
+        if (((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) && tailleCle > 0)
+        {
+            int decalage = (cle[j] - 'a') + 1;
+            messageChif[i] = DecalerLettre(c, decalage);
+            j = (j + 1) % tailleCle;
+        }
+        else
+        {
+            messageChif[i] = c;
+        }
+        i++;
+    }
+    messageChif[i] = '\0';
 }
 
 // DechiffreVigenere : meme algorithme que ChiffreVigenere mais le decalage est soustrait
 // (on ajoute 26 - decalage avant le modulo 26 pour eviter les nombres negatifs)
 void DechiffreVigenere(const char* const messageChif, char* const messageClair, const char* const cle)
 {
-    messageClair[0] = '\\0';
+    int tailleCle = (int)strlen(cle);
+    int i = 0, j = 0;
+    while (messageChif[i] != '\0')
+    {
+        char c = messageChif[i];
+        if (((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) && tailleCle > 0)
+        {
+            int decalage = (cle[j] - 'a') + 1;
+            messageClair[i] = DecalerLettre(c, 26 - (decalage % 26));
+            j = (j + 1) % tailleCle;
+        }
+        else
+        {
+            messageClair[i] = c;
+        }
+        i++;
+    }
+    messageClair[i] = '\0';
 }
 
