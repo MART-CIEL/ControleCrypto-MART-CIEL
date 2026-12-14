@@ -53,8 +53,24 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
     messageChif[i] = '\0';
 }
 
+// DechiffreCesarC : dechiffre un message chiffre avec le chiffre de Cesar
+// Entrees : messageChif (message chiffre), cle (decalage de 1 a 25)
+// Sortie  : messageClair (message en clair)
+//
+// i <- 0
+// TANT QUE messageChif[i] n'est pas la fin de chaine ('\0')
+//     SI messageChif[i] est une lettre ALORS
+//         rang <- code ASCII de la lettre - code ASCII de 'a'      (0 a 25)
+//         rang <- (rang - cle + 26) modulo 26     (+26 : pas de nombre negatif)
+//         messageClair[i] <- 'a' + rang
+//     SINON
+//         messageClair[i] <- messageChif[i]
+//     FIN SI
+//     i <- i + 1
+// FIN TANT QUE
+// messageClair[i] <- '\0'
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
-    messageClair[0] = '\0';      // a implementer (commit #4)
+    messageClair[0] = '\0';
 }
 
