@@ -81,3 +81,39 @@ void DechiffreCesarC(const char* const messageChif, char* const messageClair, co
     messageClair[i] = '\0';
 }
 
+// ChiffreCesarS : meme algorithme que ChiffreCesarC mais avec des string
+// Entrees : messageClair (string), cle (1 a 25)       Retour : message chiffre (string)
+//
+// messageChif <- chaine vide
+// POUR i de 0 a longueur(messageClair) - 1
+//     messageChif <- messageChif + lettre decalee de "cle" (espaces inchanges)
+// FIN POUR
+// RETOURNER messageChif
+string ChiffreCesarS(string messageClair, int cle)
+{
+    string messageChif;
+    for (size_t i = 0; i < messageClair.length(); i++)
+    {
+        messageChif.push_back(DecalerLettre(messageClair[i], cle % 26));
+    }
+    return messageChif;
+}
+
+// DechiffreCesarS : meme algorithme que DechiffreCesarC mais avec des string
+// Entrees : messageChif (string), cle (1 a 25)        Retour : message en clair (string)
+//
+// messageClair <- chaine vide
+// POUR i de 0 a longueur(messageChif) - 1
+//     messageClair <- messageClair + lettre decalee de (26 - cle) (espaces inchanges)
+// FIN POUR
+// RETOURNER messageClair
+string DechiffreCesarS(string messageChif, int cle)
+{
+    string messageClair;
+    for (size_t i = 0; i < messageChif.length(); i++)
+    {
+        messageClair.push_back(DecalerLettre(messageChif[i], 26 - (cle % 26)));
+    }
+    return messageClair;
+}
+

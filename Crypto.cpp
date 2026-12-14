@@ -40,6 +40,31 @@ static void TestCesarC()
     }
 }
 
+// Scenario : chiffrer / dechiffrer avec le code Cesar (string)
+static void TestCesarS()
+{
+    string mesClairS, mesChifS;
+    int cle, choix;
+
+    cout << "Cle de codage (entre 1 et 25) : ";
+    cin >> cle;
+    cout << "1 = Chiffrer, 2 = Dechiffrer : ";
+    cin >> choix;
+    cin.ignore();
+    if (choix == 1)
+    {
+        cout << "Message en clair : ";
+        getline(cin, mesClairS);
+        cout << "Message chiffre : " << ChiffreCesarS(mesClairS, cle) << endl;
+    }
+    else
+    {
+        cout << "Message chiffre : ";
+        getline(cin, mesChifS);
+        cout << "Message en clair : " << DechiffreCesarS(mesChifS, cle) << endl;
+    }
+}
+
 int main()
 {
     int choix;
@@ -47,12 +72,14 @@ int main()
     {
         cout << endl << "===== TP Cryptologie =====" << endl;
         cout << "1 - Cesar (tableaux de char)" << endl;
+        cout << "2 - Cesar (string)" << endl;
         cout << "0 - Quitter" << endl << "Choix : ";
         cin >> choix;
         cin.ignore();
         switch (choix)
         {
         case 1: TestCesarC(); break;
+        case 2: TestCesarS(); break;
         }
     } while (choix != 0 && cin);
     return 0;
